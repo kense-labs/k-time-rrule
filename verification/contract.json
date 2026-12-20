@@ -3,6 +3,6 @@
   "domain": "频率 0..3、步长 0..2、次数 0..4 与截止日组合，核对参数校验、严格递增与步长约束。",
   "mutant": [
     "if rule.interval < 1 || rule.count < 1 || rule.count > 64",
-    "if rule.interval < 0 || rule.count < 1 || rule.count > 64"
+    "if rule.interval < 1 || rule.count < 0 || rule.count > 64"
   ]
 }
