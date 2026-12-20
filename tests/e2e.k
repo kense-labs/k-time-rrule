@@ -19,5 +19,11 @@ fn main() {
     let r2 = time_rrule::RRule { freq: 2, interval: 1, count: 4, has_until: false, until_day: 0, byday_mask: 5 };
     assert(time_rrule::occurrences(r2, 4, wdays) == 0 && wdays.len == 4);
     assert(wdays[0] == 4 && wdays[1] == 6 && wdays[2] == 11 && wdays[3] == 13);
+
+    // 04: unsupported frequency & diagnostics
+    let r_freq = time_rrule::RRule { freq: 3, interval: 1, count: 2, has_until: false, until_day: 0, byday_mask: 0 };
+    let rc_f = time_rrule::occurrences(r_freq, 0, bad);
+    assert(rc_f == 1 && time_rrule::rrule_diagnostic(rc_f) == "unsupported recurrence frequency");
+    assert(time_rrule::rrule_diagnostic(0) == "ok");
     print("E2E OK");
 }
