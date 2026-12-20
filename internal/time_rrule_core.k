@@ -1,4 +1,4 @@
-namespace core;
+namespace time_rrule_core;
 import std;
 
 fn weekday_mon0(epoch_day: i64) -> i64 {

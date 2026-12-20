@@ -1,6 +1,6 @@
 namespace time_rrule;
 import std;
-import .internal.core;
+import .internal.time_rrule_core;
 
 struct RRule {
     // freq: 1=DAILY, 2=WEEKLY
@@ -37,16 +37,16 @@ fn occurrences(rule: RRule, start_day: i64, out_days: i64[>..]&) -> i64 {
         }
         return 0;
     }
-    let start_wd = core::weekday_mon0(start_day);
+    let start_wd = time_rrule_core::weekday_mon0(start_day);
     let mask = if (rule.byday_mask & 127) == 0 { 1 << start_wd } else { rule.byday_mask & 127 };
-    let base_week = core::week_index(start_day);
+    let base_week = time_rrule_core::week_index(start_day);
     var cur = start_day;
     var produced:  i64 = 0;
     var steps_lim: i64 = 0;
     while produced < rule.count && steps_lim < 4096 {
         if rule.has_until && cur > rule.until_day { break; }
-        let wdiff = core::week_index(cur) - base_week;
-        let wd = core::weekday_mon0(cur);
+        let wdiff = time_rrule_core::week_index(cur) - base_week;
+        let wd = time_rrule_core::weekday_mon0(cur);
         if (wdiff % rule.interval) == 0 && (((mask >> wd) & 1) != 0) {
             out_days.push(cur);
             produced += 1;
