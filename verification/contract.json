@@ -1,0 +1,8 @@
+{
+  "scope": "日历重复规则生成器，支持按日与按周频率、正整数步长、最大次数与截止日上界，生成严格递增的纪元日序列。",
+  "domain": "频率 0..3、步长 0..2、次数 0..4 与截止日组合，核对参数校验、严格递增与步长约束。",
+  "mutant": [
+    "if rule.interval < 1 || rule.count < 1 || rule.count > 64",
+    "if rule.interval < 0 || rule.count < 1 || rule.count > 64"
+  ]
+}
