@@ -13,13 +13,13 @@ struct RRule {
     byday_mask: i64 = 0,
 }
 
-fn rrule_diagnostic(rc: i64) -> const u8[:] {
+inline fn rrule_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported recurrence frequency"; }
     return "invalid interval or count";
 }
 
-fn occurrences(rule: RRule, start_day: i64, out_days: i64[>..]&) -> i64 {
+inline fn occurrences(rule: RRule, start_day: i64, out_days: i64[>..]&) -> i64 {
     if rule.freq != 1 && rule.freq != 2 {
         return 1;
     }
